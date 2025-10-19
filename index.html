@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <title>Chúc Mừng 20/10</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      background: linear-gradient(to right, #ffe6f0, #fff0f5);
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      overflow-x: hidden;
+      opacity: 0;
+      transition: opacity 1.5s ease;
+    }
+
+    body.loaded {
+      opacity: 1;
+    }
+
+    /* Chữ lấp lánh */
+    .sparkle-text {
+      background: linear-gradient(90deg, #ff7eb9, #ff65a3, #fcd5ce, #ffd6e0, #cdb4db, #ff7eb9);
+      background-size: 400% 100%;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: shine 6s linear infinite, glitter 1.5s infinite;
+      text-align: center;
+      margin-top: 100px;
+      font-size: 3em;
+    }
+
+    @keyframes shine {
+      0% { background-position: 0% 50%; }
+      100% { background-position: 100% 50%; }
+    }
+
+    @keyframes glitter {
+      0%, 100% {
+        text-shadow: 0 0 8px rgba(255, 255, 255, 0.6),
+                     0 0 15px rgba(255, 192, 203, 0.5);
+      }
+      60% {
+        text-shadow: 0 0 12px rgba(255, 255, 255, 0.9),
+                     0 0 20px rgba(255, 105, 180, 0.8);
+      }
+    }
+
+    .subtext {
+      text-align: center;
+      font-size: 1.5em;
+      color: #6c757d;
+      animation: fadeInUp 2s ease-out;
+      transition: transform 0.3s, color 0.3s;
+      margin-bottom: 20px;
+    }
+
+    .subtext:hover {
+      transform: scale(1.05);
+      color: #343a40;
+    }
+
+    .heart {
+      position: absolute;
+      width: 20px;
+      height: 20px;
+      background-color: #ff4d6d;
+      transform: rotate(45deg);
+      animation: fall 10s linear infinite;
+      z-index: 0;
+    }
+
+    .heart::before,
+    .heart::after {
+      content: "";
+      position: absolute;
+      width: 20px;
+      height: 20px;
+      background-color: #ff4d6d;
+      border-radius: 50%;
+    }
+
+    .heart::before {
+      top: -10px;
+      left: 0;
+    }
+
+    .heart::after {
+      top: 0;
+      left: -10px;
+    }
+
+    @keyframes fall {
+      0% { top: -10%; opacity: 1; }
+      100% { top: 110%; opacity: 0; }
+    }
+
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(50px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .footer {
+      position: absolute;
+      bottom: 10px;
+      width: 100%;
+      text-align: center;
+      color: #888;
+      font-size: 14px;
+    }
+
+    .image-container {
+      text-align: center;
+      margin-top: 30px;
+      animation: fadeInUp 2s ease-in-out;
+    }
+   
+
+    .image-container img {
+      max-width: 500px;
+      border-radius: 30px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+      animation: pulse 3s infinite;
+      transition: transform 0.3s, box-shadow 0.3s;
+      cursor: pointer;
+    }
+
+    .image-container img:hover {
+      transform: scale(1.1);
+      box-shadow: 0 6px 25px rgba(255, 0, 127, 0.5);
+    }
+
+    @keyframes pulse {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.03); }
+      100% { transform: scale(1); }
+    }
+
+    .audio-control {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: rgba(255, 255, 255, 0.6);
+      border-radius: 10px;
+      padding: 5px;
+      transition: box-shadow 0.3s, transform 0.3s;
+      z-index: 10;
+    }
+
+    .audio-control:hover {
+      box-shadow: 0 0 15px #ff69b4;
+      transform: scale(1.05);
+    }
+
+    /* Nút mở card */
+    .open-card-btn {
+      display: block;
+      margin: 30px auto 40px auto;
+      background: #ff4d6d;
+      color: white;
+      border: none;
+      padding: 12px 30px;
+      font-size: 1.3em;
+      border-radius: 25px;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+      box-shadow: 0 4px 10px rgba(255, 77, 109, 0.6);
+      user-select: none;
+    }
+
+    .open-card-btn:hover {
+      background-color: #e04363;
+    }
+
+    /* Overlay popup */
+    .overlay {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100vw; height: 100vh;
+      display: none;
+      justify-content: center;
+      align-items: center;
+      z-index: 9999;
+      overflow: hidden;
+    }
+
+    #fireworks {
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .card {
+    
+      position: relative;
+      background: white;
+      border-radius: 40px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+      max-width: 600px;
+      padding: 50px 60px;
+      text-align: center;
+      z-index: 2;
+      animation: popupFadeIn 0.4s ease forwards;
+    }
+
+    @keyframes popupFadeIn {
+      from { opacity: 0; transform: scale(0.7); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    .card h2 {
+      color: #ff4d6d;
+      font-size: 2em;
+      margin-bottom: 20px;
+    }
+
+    .card p {
+      font-size: 1.2em;
+      color: #555;
+      line-height: 1.4;
+    }
+
+    .close-btn {
+      position: absolute;
+      top: 15px;
+      right: 20px;
+      background: #ff4d6d;
+      border: none;
+      color: white;
+      font-size: 24px;
+      border-radius: 50%;
+      width: 38px;
+      height: 38px;
+      cursor: pointer;
+      line-height: 34px;
+      transition: background-color 0.3s;
+    }
+
+    .close-btn:hover {
+      background-color: #e04363;
+    }
+
+    /* Responsive */
+    @media (max-width: 600px) {
+      .sparkle-text { font-size: 2em; margin-top: 60px; }
+      .subtext { font-size: 1.1em; }
+      .card { width: 85%; padding: 20px; }
+      .open-card-btn { font-size: 1em; padding: 10px 20px; }
+      .image-container img { max-width: 220px; }
+    }
+  </style>
+</head>
+<body>
+  <h1 class="sparkle-text">🌸 Chúc Mừng Ngày Phụ Nữ Việt Nam 20/10 🌸</h1>
+  <p class="subtext">Chúc một nửa thế giới luôn xinh đẹp, hạnh phúc và thành công!</p>
+
+  <div class="image-container">
+    <img src="https://scontent.fhan3-2.fna.fbcdn.net/v/t39.30808-6/556047642_792340940329574_7693098265438611106_n.jpg?stp=dst-jpg_p180x540_tt6&_nc_cat=103&ccb=1-7&_nc_sid=aa7b47&_nc_eui2=AeH6HqN1Ci3PX8xmB2h3o1P1JV1YLuls5x8lXVgu6WznH5a-lNmuQHntClbp5AVNhz_YtjdF9PbNsncVD0pYNid6&_nc_ohc=uoqPI2RW0fgQ7kNvwFqhYRD&_nc_oc=AdmV2c0-0wXKabPAvJd24qqFKKi5H07NiAknSUS2vhAC2ZbRDQv_1RxWFZZi18mforw&_nc_zt=23&_nc_ht=scontent.fhan3-2.fna&_nc_gid=3yHttgR66vDnkWzug7mPaA&oh=00_Afe8_5I0X0Styx_ymuYchF3SDx1SvEslabp1DoZrxlH2MQ&oe=68FABE53" alt="Hoa 20/10">
+  </div>
+
+  <button class="open-card-btn" id="openCardBtn">ĐỪNG ẤN VÔ KHÓC ĐẤY</button>
+
+  <div class="overlay" id="overlay">
+    <canvas id="fireworks"></canvas>
+    <div class="card">
+      <button class="close-btn" id="closeCardBtn">&times;</button>
+      <h2>🎉 Tập thể AE Cầu Giấy 🎉</h2>
+      <div class="image-container">
+        <img src="https://vnpik.com/wp-content/uploads/2024/08/vnpik-net-1.png" alt="Hoa tặng 20/10" />
+      </div>
+      <p>Chúc Các Chị em luôn mạnh khỏe, vui vẻ và ngập tràn hạnh phúc trong ngày Phụ nữ Việt Nam 20/10!</p>
+      <p>Hãy tận hưởng ngày hôm nay thật trọn vẹn nhé 💖</p>
+    </div>
+  </div>
+
+  <div class="footer">
+    © 2025 - Gửi đến những người phụ nữ tuyệt vời 💖
+  </div>
+
+  <audio id="bg-music" autoplay loop controls class="audio-control">
+    <source src="https://camcui.vn/bai71.mp3" type="audio/mp3" />
+    Trình duyệt của bạn không hỗ trợ phát nhạc.
+  </audio>
+
+  <script>
+    
+    // Hiệu ứng xuất hiện
+    window.addEventListener('load', () => {
+      document.body.classList.add('loaded');
+      const music = document.getElementById('bg-music');
+      music.volume = 0;
+      music.play().catch(()=>{});
+      let vol = 0;
+      const fade = setInterval(() => {
+        if (vol < 0.5) { vol += 0.01; music.volume = vol; }
+        else clearInterval(fade);
+      }, 200);
+    });
+
+    // Trái tim rơi
+    function createHeart() {
+      const heart = document.createElement('div');
+      heart.classList.add('heart');
+      heart.style.left = Math.random() * 100 + "vw";
+      heart.style.animationDuration = (Math.random() * 5 + 5) + "s";
+      document.body.appendChild(heart);
+      setTimeout(() => heart.remove(), 10000);
+    }
+    setInterval(createHeart, 200);
+
+    // Popup & pháo hoa
+    const overlay = document.getElementById('overlay');
+    const canvas = document.getElementById('fireworks');
+    const ctx = canvas.getContext('2d');
+    let particles = [], fireworksActive = false;
+
+    function resizeCanvas() {
+      canvas.width = overlay.clientWidth;
+      canvas.height = overlay.clientHeight;
+    }
+
+    function createFirework(x, y, color) {
+      // 🎆 Pháo hoa to hơn (số hạt + tốc độ + bán kính)
+      for (let i = 0; i < 80; i++) {
+        particles.push({
+          x, y,
+          angle: Math.random() * 2 * Math.PI,
+          speed: Math.random() * 5 + 2,  // tăng tốc độ nổ
+          radius: Math.random() * 3 + 2, // tăng kích thước hạt
+          color,
+          alpha: 1
+        });
+      }
+    }
+
+    function animateFireworks() {
+      if (!fireworksActive) return;
+      ctx.fillStyle = 'rgba(255, 230, 240, 0.25)';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      for (let i = 0; i < particles.length; i++) {
+        const p = particles[i];
+        p.x += Math.cos(p.angle) * p.speed;
+        p.y += Math.sin(p.angle) * p.speed + 0.3;
+        p.alpha -= 0.015;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(${p.color},${p.alpha})`;
+        ctx.fill();
+      }
+      particles = particles.filter(p => p.alpha > 0);
+      requestAnimationFrame(animateFireworks);
+    }
+
+    function startFireworks() {
+      fireworksActive = true;
+      resizeCanvas();
+      function randomFire() {
+        if (!fireworksActive) return;
+        createFirework(
+          Math.random() * canvas.width,
+          Math.random() * canvas.height / 2,
+          `${255},${Math.floor(Math.random() * 120)},${Math.floor(Math.random() * 200)}`
+        );
+        setTimeout(randomFire, 500);
+      }
+      randomFire();
+      animateFireworks();
+    }
+
+    function stopFireworks() {
+      fireworksActive = false;
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      particles = [];
+    }
+
+    document.getElementById('openCardBtn').addEventListener('click', () => {
+      overlay.style.display = 'flex';
+      document.body.style.overflow = 'hidden';
+      startFireworks();
+    });
+
+    document.getElementById('closeCardBtn').addEventListener('click', () => {
+      overlay.style.display = 'none';
+      document.body.style.overflow = '';
+      stopFireworks();
+    });
+
+    overlay.addEventListener('click', e => {
+      if (e.target === overlay) {
+        overlay.style.display = 'none';
+        document.body.style.overflow = '';
+        stopFireworks();
+      }
+    });
+
+    window.addEventListener('resize', resizeCanvas);
+  </script>
+</body>
+</html>
